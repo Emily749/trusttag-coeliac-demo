@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0f0d;
+  --foreground: #eef1ee;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes ai-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ai-dot {
+  animation: ai-pulse 1.1s ease-in-out infinite;
+}

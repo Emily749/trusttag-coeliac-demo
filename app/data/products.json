@@ -1,0 +1,98 @@
+[
+  {
+    "id": "malt-vinegar",
+    "name": "Classic Malt Vinegar",
+    "category": "Condiments",
+    "emoji": "🍶",
+    "ingredients": "Malt vinegar (from barley), water.",
+    "mayContain": ""
+  },
+  {
+    "id": "porridge-oats",
+    "name": "Everyday Porridge Oats",
+    "category": "Breakfast",
+    "emoji": "🥣",
+    "ingredients": "Oats (100%).",
+    "mayContain": "May contain wheat, barley, rye."
+  },
+  {
+    "id": "gf-oats",
+    "name": "Certified Gluten-Free Porridge Oats",
+    "category": "Breakfast",
+    "emoji": "🥣",
+    "ingredients": "Gluten-free certified oats (100%).",
+    "mayContain": ""
+  },
+  {
+    "id": "soy-marinade",
+    "name": "Teriyaki Marinade",
+    "category": "Sauces",
+    "emoji": "🍜",
+    "ingredients": "Soy sauce, sugar, ginger, garlic, sesame oil, rice wine.",
+    "mayContain": ""
+  },
+  {
+    "id": "gf-bread",
+    "name": "Seeded Gluten-Free Loaf",
+    "category": "Bakery",
+    "emoji": "🍞",
+    "ingredients": "Water, tapioca starch, potato starch, rice flour, sunflower seeds, linseed, psyllium husk, yeast, salt. Certified gluten-free.",
+    "mayContain": ""
+  },
+  {
+    "id": "digestive-biscuits",
+    "name": "Original Digestive Biscuits",
+    "category": "Biscuits",
+    "emoji": "🍪",
+    "ingredients": "Wheat flour, vegetable oil, sugar, wholemeal wheat flour, malt extract, raising agents, salt.",
+    "mayContain": ""
+  },
+  {
+    "id": "rice-crackers",
+    "name": "Plain Rice Crackers",
+    "category": "Snacks",
+    "emoji": "🍘",
+    "ingredients": "Rice, sunflower oil, salt.",
+    "mayContain": "May contain sesame."
+  },
+  {
+    "id": "chicken-stock",
+    "name": "Chicken Stock Cubes",
+    "category": "Cooking",
+    "emoji": "🍲",
+    "ingredients": "Salt, chicken fat, yeast extract, hydrolysed wheat protein, dried chicken, spices, turmeric.",
+    "mayContain": ""
+  },
+  {
+    "id": "plain-crisps",
+    "name": "Lightly Salted Crisps",
+    "category": "Snacks",
+    "emoji": "🥔",
+    "ingredients": "Potatoes, sunflower oil, salt.",
+    "mayContain": ""
+  },
+  {
+    "id": "gf-pasta",
+    "name": "Corn & Rice Fusilli",
+    "category": "Pasta",
+    "emoji": "🍝",
+    "ingredients": "Corn flour, rice flour, water. Certified gluten-free.",
+    "mayContain": ""
+  },
+  {
+    "id": "beer-battered-fish",
+    "name": "Beer-Battered Fish Fillets",
+    "category": "Frozen",
+    "emoji": "🐟",
+    "ingredients": "Fish (cod), wheat flour, beer (barley malt, hops, water), rapeseed oil, salt.",
+    "mayContain": ""
+  },
+  {
+    "id": "muesli",
+    "name": "Fruit & Nut Muesli",
+    "category": "Breakfast",
+    "emoji": "🥜",
+    "ingredients": "Oats, sultanas, chopped almonds, dried apple, pumpkin seeds, honey.",
+    "mayContain": "May contain gluten, tree nuts."
+  }
+]
