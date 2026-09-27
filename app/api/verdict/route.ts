@@ -133,6 +133,56 @@ function decide(body: VerdictRequestBody): VerdictResponseBody {
   };
 }
 
+// Real, trained model — see the sibling `trusttag-coeliac-model` repo.
+// `uvicorn serve:app --port 8000` there starts it; ML_SERVICE_URL below
+// points at it. Not required: if it's not running (or too slow), this
+// route falls straight back to the mocked heuristic above.
+const ML_SERVICE_URL = process.env.ML_SERVICE_URL ?? "http://localhost:8000/predict";
+const ML_SERVICE_TIMEOUT_MS = 2000;
+
+interface MlServiceResponse {
+  status: Verdict;
+  confidence: number;
+  top_tokens: string[];
+  probabilities: Record<Verdict, number>;
+  model: string;
+}
+
+async function askTrainedModel(body: VerdictRequestBody): Promise<VerdictResponseBody | null> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), ML_SERVICE_TIMEOUT_MS);
+
+  try {
+    const res = await fetch(ML_SERVICE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: body.name,
+        ingredients: body.ingredients,
+        mayContain: body.mayContain,
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as MlServiceResponse;
+    return {
+      status: data.status,
+      headline: `Neural network prediction: ${data.status.toLowerCase()} (${data.confidence}% confidence).`,
+      reasoning: [
+        `Ingredient tokens the model attended to most: ${data.top_tokens.join(", ") || "(none)"}.`,
+        `Class probabilities — SAFE ${data.probabilities.SAFE}%, CAUTION ${data.probabilities.CAUTION}%, UNSAFE ${data.probabilities.UNSAFE}%.`,
+      ],
+      confidence: data.confidence,
+      model: data.model,
+    };
+  } catch {
+    return null; // service down, slow, or unreachable — fall back to the mock
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export async function POST(request: Request) {
   let body: VerdictRequestBody;
   try {
@@ -145,8 +195,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "ingredients is required." }, { status: 400 });
   }
 
+  const modelResult = await askTrainedModel(body);
+  if (modelResult) {
+    return NextResponse.json(modelResult);
+  }
+
   // Simulated "model thinking" latency, so the UI's loading state is
-  // exercised the same way it will be once this calls a real model.
+  // exercised the same way it does when the real model answers.
   await new Promise((resolve) => setTimeout(resolve, 350 + Math.random() * 500));
 
   return NextResponse.json(decide(body));

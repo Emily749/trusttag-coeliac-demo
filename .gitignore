@@ -6,6 +6,8 @@
 /out/
 next-env.d.ts
 *.tsbuildinfo
+AGENTS.md
+CLAUDE.md
 
 # misc
 .DS_Store
