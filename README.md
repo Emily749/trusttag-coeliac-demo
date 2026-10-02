@@ -4,6 +4,14 @@ The B2B/embed-facing demo, mirroring the shape of `omnisearch-demo` but for
 the coeliac-only, AI-driven product: a product grid that asks an "AI" for a
 verdict per card, plus the API route a retailer partner would actually call.
 
+**This is the one to run locally to see products highlighted like the
+original TrustTag** — a bold colour border + glow around the whole card
+(green/amber/red), not just a small internal badge. The Tesco browser
+extension does the same highlighting treatment live on a real retailer
+page, but only for one product at a time (see `trusttag-coeliac-extension`);
+this page shows a full grid of them at once, since it's using mocked
+product data rather than scraping a live site.
+
 > **Status: mostly still a mockup, with one real piece.** `app/api/verdict/
 > route.ts` now calls a real trained model — see `trusttag-coeliac-model`
 > (the sibling repo) — and only falls back to its heuristic stand-in if

@@ -27,10 +27,31 @@ type OatsPolicy = "certified-gf-only" | "any-oats-ok";
 
 const products = productsData as Product[];
 
-const STATUS_STYLES: Record<Verdict, { border: string; badgeBg: string; badgeFg: string; label: string }> = {
-  SAFE: { border: "border-emerald-700/60", badgeBg: "bg-emerald-600", badgeFg: "text-white", label: "AI: SAFE" },
-  CAUTION: { border: "border-amber-700/60", badgeBg: "bg-amber-600", badgeFg: "text-white", label: "AI: CAUTION" },
-  UNSAFE: { border: "border-red-800/60", badgeBg: "bg-red-800", badgeFg: "text-red-100", label: "AI: UNSAFE" },
+// The highlighted-card look from the original TrustTag's search results —
+// a bold colour border + glow around the whole card, not just a small
+// internal badge, so the verdict reads at a glance without reading text.
+const STATUS_STYLES: Record<
+  Verdict,
+  { card: string; badgeBg: string; badgeFg: string; label: string }
+> = {
+  SAFE: {
+    card: "border-emerald-500 bg-emerald-950/40 shadow-[0_0_0_4px_rgba(16,185,129,0.25)]",
+    badgeBg: "bg-emerald-500",
+    badgeFg: "text-emerald-950",
+    label: "AI: SAFE",
+  },
+  CAUTION: {
+    card: "border-amber-500 bg-amber-950/30 shadow-[0_0_0_4px_rgba(245,158,11,0.25)]",
+    badgeBg: "bg-amber-500",
+    badgeFg: "text-amber-950",
+    label: "AI: CAUTION",
+  },
+  UNSAFE: {
+    card: "border-red-500 bg-red-950/40 shadow-[0_0_0_4px_rgba(239,68,68,0.25)]",
+    badgeBg: "bg-red-500",
+    badgeFg: "text-red-950",
+    label: "AI: UNSAFE",
+  },
 };
 
 export default function Home() {
@@ -93,13 +114,15 @@ export default function Home() {
 
       <section className="max-w-7xl mx-auto px-6 pt-12 pb-8">
         <h1 className="text-4xl font-bold text-white leading-tight max-w-2xl">
-          Every product card asks the AI, live.
+          Every product card, highlighted — like the original TrustTag.
         </h1>
         <p className="mt-3 text-emerald-200/70 max-w-2xl">
-          This is a mocked partner integration: each card below makes a real request to this
-          app&apos;s own <code className="text-emerald-300">/api/verdict</code> route, which
-          stands in for a language model reading the ingredients and &ldquo;may
-          contain&rdquo; text — coeliac only, nothing else.
+          Same idea as the original TrustTag&apos;s bordered search results — green/amber/red
+          around the whole card, not just a small badge — except every verdict below comes from
+          a real request to this app&apos;s own <code className="text-emerald-300">/api/verdict</code>,
+          which calls the trained neural net in <code className="text-emerald-300">trusttag-coeliac-model</code>{" "}
+          when it&apos;s reachable (falls back to a mocked heuristic otherwise). Coeliac only —
+          nothing else is checked.
         </p>
         <div className="mt-6 max-w-4xl rounded-xl border border-emerald-900/50 bg-emerald-950/30 p-4">
           <p className="text-xs text-emerald-200/60 mb-2">Mocked 1-line embed</p>
@@ -190,22 +213,25 @@ export default function Home() {
             return (
               <div
                 key={product.id}
-                className={`rounded-2xl border p-5 transition-all duration-300 bg-emerald-950/10 ${
-                  style ? style.border : "border-emerald-900/40"
+                className={`relative rounded-2xl border-2 p-5 pt-6 transition-all duration-300 ${
+                  style ? style.card : "border-emerald-900/40 bg-emerald-950/10"
                 }`}
               >
+                {style && (
+                  <span
+                    className={`absolute -top-3 right-4 text-[10px] font-bold uppercase tracking-wide ${style.badgeBg} ${style.badgeFg} px-3 py-1 rounded-full shadow-md`}
+                  >
+                    {style.label}
+                  </span>
+                )}
                 <div className="flex items-start justify-between mb-3">
                   <div className="text-3xl">{product.emoji}</div>
-                  {isLoading ? (
+                  {isLoading && (
                     <span className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-300">
                       <span className="ai-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
                       Asking AI…
                     </span>
-                  ) : style ? (
-                    <span className={`text-[10px] font-semibold ${style.badgeBg} ${style.badgeFg} px-2 py-1 rounded-full`}>
-                      {style.label}
-                    </span>
-                  ) : null}
+                  )}
                 </div>
                 <p className="text-xs text-emerald-200/50 mb-1">{product.category}</p>
                 <p className="font-semibold text-white mb-3">{product.name}</p>
